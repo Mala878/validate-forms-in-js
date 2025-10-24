@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function validateForm() {
+            var age = document.forms["myForm"]["age"].value;
+
+            if (age == "") {
+                alert("Please enter your age");
+                return false;
+            }
+            else if (isNaN(age)) {
+                alert("Age must be a number");
+                return false;
+            }
+            else if (age < 18) {
+                alert("You must be 18 or older to submit this form");
+                return false;
+            }
+            else {
+                alert("Form submitted successfully!");
+                return true;
+            }
+        }
+    </script>
+    </head>
+    
+    <body>
+    
+        <form name="myForm" onsubmit="return validateForm()">
+            Age: <input type="text" name="age">
+            <input type="submit" value="Submit">
+            <p id="message"></p>
+        </form>
+</body>
+</html>
